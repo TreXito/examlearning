@@ -49,12 +49,12 @@ int main (int argc, char **argv)
 	j = 0;
 	if (argc == 2)
 	{
-		while (argv[1][i])
+		while (argv[1][i + j])
 		{
 			while (argv[1][j] != 32)
 				j++;
 			back = malloc(j);
-			while (argv[j + i])
+			while (argv[1][j + i])
 				i++;
 			front = malloc(i + 1);
 		}
@@ -67,7 +67,7 @@ int main (int argc, char **argv)
 				front[j] = argv[1][j];
 				j++;
 			}
-			while (argv[j + i])
+			while (argv[j][j + i])
 				back[j] = argv[1][j + i + 1];
 				i++;
 			write(1, &front, j);
