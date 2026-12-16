@@ -19,28 +19,40 @@ char	*ft_itoa(int nbr);
 char	*ft_itoa(int nbr)
 {
 	char *n;
-	int i;
-	int negative;
-	int div;
-
-	negative = 0;
-	i = 1;
-	div = 1;
-
-	while (nbr / div > 9 || nbr / div < -9)
+	long digits;
+	long isnegative;
+	long nbrlong;
+	long count;
+	
+	count = 0;
+	digits = 1;
+	nbrlong = (long)nbr;
+	isnegative = 0;
+	if (nbrlong < 0)
 	{
-		div *= 10;
-		i++;
+		isnegative = 1;
+		nbrlong = -nbrlong;
 	}
-	if (nbr < 0)
-		negative = 1;
-	printf("%i", i);
-	//n = malloc(i);
-
-	//if (nbr < 0) negative = 1;
+	while (nbrlong / digits > 9)
+	{
+		digits = digits * 10;
+		count++;
+	}
+	n = malloc(count + isnegative + 1);
+	if (isnegative == 1)
+		*n = '-';
+	while (nbrlong > 9)
+	{
+		ft_itoa(nbr / 10);
+		*n = nbr % 10;
+		n++;
+		nbrlong = nbrlong / 10;
+	}
+	*n++ = '\0';
+	return (n);
 }
 
 int main(void)
 {
-	ft_itoa(-32834);
+	printf("%s", ft_itoa(-32834));
 }
