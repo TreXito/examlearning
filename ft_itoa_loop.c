@@ -75,6 +75,7 @@ int main(void)
 	printf("%c", v[4]);
 	printf("%c", v[5]);
 	printf("%c", v[6]);*/
+
 	
 	
 }

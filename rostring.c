@@ -40,38 +40,15 @@ $>
 
 int main (int argc, char **argv)
 {
-	int i;
-	int j;
-	char *back;
 	char *front;
-	
+	int i;
+	int size;
+
+	size = 0;
 	i = 0;
-	j = 0;
-	if (argc == 2)
-	{
-		while (argv[1][i + j])
-		{
-			while (argv[1][j] != 32)
-				j++;
-			back = malloc(j);
-			while (argv[1][j + i])
-				i++;
-			front = malloc(i + 1);
-		}
-		i = 0;
-		j = 0;
-		while (argv[1][i])
-		{
-			while (argv[1][j] != 32)
-			{
-				front[j] = argv[1][j];
-				j++;
-			}
-			while (argv[j][j + i])
-				back[j] = argv[1][j + i + 1];
-				i++;
-			write(1, &front, j);
-			write(1, &back, i + 1);
-		}
-	}
+	while ((argv[1][i] == 32 || argv[1][i] == ',') && argv[1][i])
+		i++;
+	while (argv[1][i] != 32 && argv[1][i] != ',' && argv[1][i])
+		size++;
+	
 }
