@@ -38,6 +38,8 @@ $>
 #include <stdlib.h>
 #include <unistd.h>
 
+void skipSpaces(int i, char *argv1);
+
 int main (int argc, char **argv)
 {
 	char *front;
@@ -48,7 +50,34 @@ int main (int argc, char **argv)
 	i = 0;
 	while ((argv[1][i] == 32 || argv[1][i] == ',') && argv[1][i])
 		i++;
-	while (argv[1][i] != 32 && argv[1][i] != ',' && argv[1][i])
+	while (argv[1][i + size] != 32 && argv[1][i + size] != ',' && argv[1][i + size])
 		size++;
-	
+
+	front = malloc(size + 1);
+	front[size] = '\0';
+	if (front  == NULL)
+		return (0);
+	while (argv[1][i] != 32 && argv[1][i] != ',' && argv[1][i])
+	{
+		front[i] = argv[1][i];
+		//write(1, argv[1][i], 1);
+		i++;
+	}
+	while (argv[1][i])
+	{
+		if (argv[1][i] == 32 || argv[1][i] == ',')
+			skipSpaces(i, argv[1]);
+		else
+		{
+			write(1, &argv[1][i], 1);
+			i++;
+		}
+	}
+}
+
+void skipSpaces(int i, char *argv1)
+{
+	while ((argv1[i] == 32 || argv1[i] == ',') && argv1[i])
+		i++;
+	return;
 }
