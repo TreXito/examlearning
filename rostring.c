@@ -38,17 +38,22 @@ $>
 #include <stdlib.h>
 #include <unistd.h>
 
-void skipSpaces(int i, char *argv1);
+int skipSpaces(int i, char *argv1);
 
 int main (int argc, char **argv)
 {
 	char *front;
-	int i;
+	static int i;
 	int size;
 
 	size = 0;
-	i = 0;
-	while ((argv[1][i] == 32 || argv[1][i] == ',') && argv[1][i])
+
+	if (!argv[1])
+	{
+		write(1, "\n", 1);
+		return 0;
+	}
+	while (argv[1][i] && (argv[1][i] == 32 || argv[1][i] == ','))
 		i++;
 	while (argv[1][i + size] != 32 && argv[1][i + size] != ',' && argv[1][i + size])
 		size++;
@@ -66,18 +71,32 @@ int main (int argc, char **argv)
 	while (argv[1][i])
 	{
 		if (argv[1][i] == 32 || argv[1][i] == ',')
-			skipSpaces(i, argv[1]);
+			i = skipSpaces(i, argv[1]);
 		else
 		{
 			write(1, &argv[1][i], 1);
 			i++;
 		}
 	}
+	if (*front)
+		write(1, " ", 1);
+	while (*front)
+	{
+		write(1, &*front, 1);
+		front++;
+	}
+	write(1, "\n", 1);
+
 }
 
-void skipSpaces(int i, char *argv1)
+int skipSpaces(int i, char *argv1)
 {
+	if ((argv1[i] == 32 || argv1[i] == ',') && argv1[i])
+		{
+			write(1, &argv1[i], 1);
+			i++;
+		}
 	while ((argv1[i] == 32 || argv1[i] == ',') && argv1[i])
 		i++;
-	return;
+	return (i);
 }
