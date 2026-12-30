@@ -47,7 +47,7 @@ char	*ft_itoa(int nbr)
 		charcount++;
 	}
 	n = malloc(charcount + isneg + 1);
-	n[charcount + isneg + 1] = '\0';
+	n[charcount + isneg] = '\0';
 
 	if (isneg == 1)
 		n[0] = '-';
@@ -65,9 +65,10 @@ int main(void)
 {
 	char *v;
 
-	v = ft_itoa(-34344);
+	v = ft_itoa(-2147483648);
 
-	printf("%s", ft_itoa(-2147483648));
+	printf("%s", v);
+	free(v);
 	/*printf("%c", v[0]);
 	printf("%c", v[1]);
 	printf("%c", v[2]);
