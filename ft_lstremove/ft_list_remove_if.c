@@ -24,7 +24,6 @@ typedef struct      s_list
 $>
 */
 
-#include <stdlib.h>
 #include "ft_list.h"
 
 int cmp(void *data, void *data_ref)
@@ -39,12 +38,12 @@ void ft_list_remove_if(t_list **begin_list, void *data_ref, int (*cmp)())
 	{
 		if (cmp(&(*begin_list)->data, *data_ref) == 0)
 		{
-			*(temp) = *(begin_list)->next;
+			*(temp) = (*begin_list)->next;
 			free(*(begin_list));
 			*(begin_list) = *temp;;
 		}
 		else
-			*(begin_list) = (*begin_list)->next;
+			*(begin_list) = &(*begin_list)->next;
 	}
 }
 
